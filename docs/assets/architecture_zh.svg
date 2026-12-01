@@ -1,90 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" fill="none" role="img" aria-label="Gemini-exporter 工作原理流程图">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" fill="none" role="img" aria-label="Gemini-exporter 工作原理：选择格式触发 -> 全量历史回溯 -> 解析清洗去重 -> 导出与恢复记忆">
   <defs>
-    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="122%">
-      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
-    </filter>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="960" y2="220" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F8FAFC"/>
-      <stop offset="100%" stop-color="#F1F5F9"/>
+    <linearGradient id="ge_zh_rail" x1="120" y1="76" x2="840" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="35%" stop-color="#3B82F6"/>
+      <stop offset="72%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#10B981"/>
     </linearGradient>
-    <linearGradient id="stepBlue" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#2563EB"/>
+    <linearGradient id="ge_zh_blue" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
     </linearGradient>
-    <linearGradient id="stepGreen" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="ge_zh_emerald" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#10B981"/>
       <stop offset="100%" stop-color="#059669"/>
     </linearGradient>
+    <filter id="ge_zh_shadow" x="-16" y="-10" width="88" height="88" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <filter id="ge_zh_shadow_g" x="-16" y="-10" width="88" height="88" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#059669" flood-opacity="0.26"/>
+    </filter>
     <style>
       .f { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
-      .tag { font-size: 11px; font-weight: 600; }
-      .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
-      .sub { font-size: 11.5px; font-weight: 500; fill: #475569; }
-      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #1E40AF; }
-      .code-g { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #047857; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
     </style>
   </defs>
 
-  <!-- Outer soft canvas (clean on both GitHub Light & Dark themes) -->
-  <rect x="1" y="1" width="958" height="218" rx="14" fill="url(#bgGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="0.5" y="0.5" width="959" height="235" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <line x1="120" y1="76" x2="840" y2="76" stroke="url(#ge_zh_rail)" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- Card 1: Trigger Export -->
-  <g filter="url(#cardShadow)">
-    <rect x="20" y="28" width="198" height="164" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <path d="M236 71.5 L241.5 76 L236 80.5" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M476 71.5 L481.5 76 L476 80.5" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M716 71.5 L721.5 76 L716 80.5" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 01 · TRIGGER -->
+  <g transform="translate(92, 48)" filter="url(#ge_zh_shadow)">
+    <rect width="56" height="56" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="16" y="17" width="24" height="16" rx="4" stroke="#475569" stroke-width="2"/>
+    <line x1="21" y1="23" x2="35" y2="23" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="28" cy="39" r="2.2" fill="#2563EB"/>
   </g>
-  <rect x="36" y="44" width="68" height="22" rx="11" fill="#F1F5F9"/>
-  <text x="70" y="59" text-anchor="middle" class="f tag" fill="#475569">TRIGGER</text>
-  <text x="36" y="90" class="f title">选择导出格式</text>
-  <text x="36" y="113" class="f sub">点击扩展图标打开弹窗</text>
-  <text x="36" y="133" class="f sub">选 Markdown 或 JSON</text>
-  <rect x="36" y="152" width="162" height="22" rx="6" fill="#EFF6FF"/>
-  <text x="117" y="167" text-anchor="middle" class="code">popup.js → content.js</text>
+  <text x="120" y="130" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#94A3B8" letter-spacing="0.08em">01 · TRIGGER</text>
+  <text x="120" y="156" text-anchor="middle" class="f" font-size="16" font-weight="650" fill="#0F172A">选择格式触发</text>
+  <text x="120" y="179" text-anchor="middle" class="f" font-size="12.5" fill="#64748B">点击扩展选择 .md 或 .json</text>
+  <text x="120" y="201" text-anchor="middle" class="mono" font-size="11" fill="#94A3B8">popup.js → content.js</text>
 
-  <!-- Arrow 1 -->
-  <path d="M225 110 H242" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
-  <path d="M237 104 L243 110 L237 116" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Card 2: Step 01 Auto-Scroll Backtrace -->
-  <g filter="url(#cardShadow)">
-    <rect x="250" y="28" width="212" height="164" rx="12" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.2"/>
+  <!-- 02 · BACKTRACE -->
+  <g transform="translate(332, 48)" filter="url(#ge_zh_shadow)">
+    <rect width="56" height="56" rx="16" fill="url(#ge_zh_blue)" stroke="#BFDBFE" stroke-width="1.2"/>
+    <path d="M28 38 V19" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M21 25 L28 18 L35 25" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="20" y1="42" x2="36" y2="42" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
   </g>
-  <rect x="266" y="44" width="68" height="22" rx="11" fill="url(#stepBlue)"/>
-  <text x="300" y="59" text-anchor="middle" class="f tag" fill="#FFFFFF">STEP 01</text>
-  <text x="266" y="90" class="f title">全量历史回溯</text>
-  <text x="266" y="113" class="f sub">定位最大滚动容器置顶</text>
-  <text x="266" y="133" class="f sub">逐页触发懒加载（≤100页）</text>
-  <rect x="266" y="152" width="86" height="22" rx="6" fill="#EFF6FF"/>
-  <text x="309" y="167" text-anchor="middle" class="code">scrollUp()</text>
+  <text x="360" y="130" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#3B82F6" letter-spacing="0.08em">02 · BACKTRACE</text>
+  <text x="360" y="156" text-anchor="middle" class="f" font-size="16" font-weight="650" fill="#0F172A">全量历史回溯</text>
+  <text x="360" y="179" text-anchor="middle" class="f" font-size="12.5" fill="#64748B">自动置顶触发懒加载（≤100页）</text>
+  <text x="360" y="201" text-anchor="middle" class="mono" font-size="11" fill="#94A3B8">scrollUp()</text>
 
-  <!-- Arrow 2 -->
-  <path d="M469 110 H486" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
-  <path d="M481 104 L487 110 L481 116" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Card 3: Step 02 Parse, Clean & Dedupe -->
-  <g filter="url(#cardShadow)">
-    <rect x="494" y="28" width="204" height="164" rx="12" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.2"/>
+  <!-- 03 · SANITIZE -->
+  <g transform="translate(572, 48)" filter="url(#ge_zh_shadow)">
+    <rect width="56" height="56" rx="16" fill="url(#ge_zh_blue)" stroke="#BFDBFE" stroke-width="1.2"/>
+    <line x1="17" y1="21" x2="39" y2="21" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="21" y1="28.5" x2="35" y2="28.5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="25" y1="36" x2="31" y2="36" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-  <rect x="510" y="44" width="68" height="22" rx="11" fill="url(#stepBlue)"/>
-  <text x="544" y="59" text-anchor="middle" class="f tag" fill="#FFFFFF">STEP 02</text>
-  <text x="510" y="90" class="f title">解析、清洗与去重</text>
-  <text x="510" y="113" class="f sub">DOM 序分角 User / Gemini</text>
-  <text x="510" y="133" class="f sub">过滤噪音词 + 文本指纹去重</text>
-  <rect x="510" y="152" width="106" height="22" rx="6" fill="#EFF6FF"/>
-  <text x="563" y="167" text-anchor="middle" class="code">getChatData()</text>
+  <text x="600" y="130" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#3B82F6" letter-spacing="0.08em">03 · SANITIZE</text>
+  <text x="600" y="156" text-anchor="middle" class="f" font-size="16" font-weight="650" fill="#0F172A">解析清洗去重</text>
+  <text x="600" y="179" text-anchor="middle" class="f" font-size="12.5" fill="#64748B">DOM 序分角 · 过滤噪音与去重</text>
+  <text x="600" y="201" text-anchor="middle" class="mono" font-size="11" fill="#94A3B8">getChatData()</text>
 
-  <!-- Arrow 3 -->
-  <path d="M705 110 H722" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
-  <path d="M717 104 L723 110 L717 116" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Card 4: Output Export & Memory Restoration -->
-  <g filter="url(#cardShadow)">
-    <rect x="730" y="28" width="210" height="164" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  <!-- 04 · OUTPUT -->
+  <g transform="translate(812, 48)" filter="url(#ge_zh_shadow_g)">
+    <rect width="56" height="56" rx="16" fill="url(#ge_zh_emerald)"/>
+    <path d="M28 17 V34" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M21.5 28 L28 34.5 L34.5 28" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 39 H38" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-  <rect x="746" y="44" width="68" height="22" rx="11" fill="url(#stepGreen)"/>
-  <text x="780" y="59" text-anchor="middle" class="f tag" fill="#FFFFFF">OUTPUT</text>
-  <text x="746" y="90" class="f title">本地导出与记忆恢复</text>
-  <text x="746" y="113" class="f sub">Blob 下载 .md / .json</text>
-  <text x="746" y="133" class="f sub">一键复制上下文启动 Prompt</text>
-  <rect x="746" y="152" width="152" height="22" rx="6" fill="#ECFDF5"/>
-  <text x="822" y="167" text-anchor="middle" class="code-g">.md / .json · Prompt</text>
+  <text x="840" y="130" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#059669" letter-spacing="0.08em">04 · OUTPUT</text>
+  <text x="840" y="156" text-anchor="middle" class="f" font-size="16" font-weight="650" fill="#0F172A">导出与恢复记忆</text>
+  <text x="840" y="179" text-anchor="middle" class="f" font-size="12.5" fill="#64748B">本地 Blob 下载 · 复制启动词</text>
+  <text x="840" y="201" text-anchor="middle" class="mono" font-size="11" fill="#059669">.md / .json · Prompt</text>
 </svg>
