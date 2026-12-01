@@ -1,34 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-label="Gemini-exporter logo">
   <defs>
-    <linearGradient id="chatRibbon" x1="30" y1="32" x2="196" y2="206" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#60A5FA"/>
-      <stop offset="48%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#1D4ED8"/>
+    <linearGradient id="ge_store_grad" x1="32" y1="54" x2="224" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E4A8A"/>
+      <stop offset="38%" stop-color="#29358C"/>
+      <stop offset="72%" stop-color="#4F217F"/>
+      <stop offset="100%" stop-color="#6F146C"/>
     </linearGradient>
-    <linearGradient id="chatSheen" x1="26" y1="32" x2="128" y2="124" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <linearGradient id="ge_tile_bg" x1="16" y1="12" x2="240" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
     </linearGradient>
-    <linearGradient id="exportShaft" x1="176" y1="90" x2="176" y2="212" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="55%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#0D9488"/>
-    </linearGradient>
-    <linearGradient id="exportChevron" x1="134" y1="170" x2="218" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0D9488"/>
-      <stop offset="50%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#34D399"/>
-    </linearGradient>
-    <filter id="foldDepth" x="96" y="64" width="156" height="184" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="-4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.19"/>
-    </filter>
   </defs>
 
-  <path d="M78 32 H144 C172.72 32 196 55.28 196 84 V126 C196 137.05 187.05 146 176 146 C164.95 146 156 137.05 156 126 V84 C156 77.37 150.63 72 144 72 H78 C71.37 72 66 77.37 66 84 V162 C66 165.31 68.69 168 72 168 H98 C109.05 168 118 176.95 118 188 C118 199.05 109.05 208 98 208 H36 C30.48 208 26 203.52 26 198 V84 C26 55.28 49.28 32 78 32 Z" fill="url(#chatRibbon)"/>
-  <path d="M78 32 H144 C172.72 32 196 55.28 196 84 V126 C196 137.05 187.05 146 176 146 C164.95 146 156 137.05 156 126 V84 C156 77.37 150.63 72 144 72 H78 C71.37 72 66 77.37 66 84 V162 C66 165.31 68.69 168 72 168 H98 C109.05 168 118 176.95 118 188 C118 199.05 109.05 208 98 208 H36 C30.48 208 26 203.52 26 198 V84 C26 55.28 49.28 32 78 32 Z" fill="url(#chatSheen)"/>
+  <!-- Crisp rounded squircle tile matching Chrome Web Store presentation & GitHub Dark Mode contrast -->
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#ge_tile_bg)" stroke="#E8EEF5" stroke-width="1.5"/>
 
-  <g filter="url(#foldDepth)">
-    <rect x="156" y="92" width="40" height="114" rx="20" fill="url(#exportShaft)"/>
-    <path d="M139 170 L176 207 L213 170" stroke="url(#exportChevron)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(-1, -4)">
+    <!-- Unified outer silhouette: solid left chat bubble + right dog-eared document + unified speech tail -->
+    <path
+      d="M117 69
+         V64
+         C117 51.85 126.85 42 139 42
+         H181
+         C185.2 42 189.2 43.7 192.2 46.7
+         L219.3 73.8
+         C222.3 76.8 224 80.8 224 85
+         V173
+         C224 185.15 214.15 195 202 195
+         H131
+         C124.5 195 118.2 197.2 113.2 201.3
+         L82.2 224.2
+         C77.8 227.5 71.8 223.8 72.7 218.4
+         L77.8 188
+         H56
+         C43.85 188 34 178.15 34 166
+         V91
+         C34 78.85 43.85 69 56 69
+         H117 Z"
+      fill="url(#ge_store_grad)"
+    />
+
+    <!-- Crisp hollow white document interior + smooth curved tail channel -->
+    <path
+      d="M140 55
+         H178
+         V75
+         C178 83.28 184.72 90 193 90
+         H211
+         V172
+         C211 177.52 206.52 182 201 182
+         H130
+         C121.8 182 113.8 184.8 107.4 189.9
+         L91.5 202
+         L102 187.5
+         C105.6 182.6 110.2 178.5 115.6 175.4
+         C124.2 170.5 129.5 161.3 129.5 151.4
+         V65.5
+         C129.5 59.7 134.2 55 140 55 Z"
+      fill="#FFFFFF"
+    />
+
+    <!-- Solid downward export arrow centered cleanly inside the right document sheet -->
+    <path
+      d="M161 106
+         H179
+         V138
+         H195.5
+         L170 168
+         L144.5 138
+         H161
+         V106 Z"
+      fill="url(#ge_store_grad)"
+    />
   </g>
 </svg>
